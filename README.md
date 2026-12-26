@@ -4,7 +4,7 @@ A compact **agent-ops platform** built on **Python + NVIDIA NeMo Agent Toolkit (
 a customer-support triage agent that graduates from **suggest → human-approved → autonomous** as
 evidence accumulates, with observability, evals, and guardrails as first-class concerns.
 
-Built as interview prep for a Lead Agentic Engineer role, but it's a real, runnable system (no mocks).
+It's a real, runnable system (no mocks).
 
 ## What's here
 - **`nat_sandbox/severity_lab/`** — the NAT package: the `triage_ticket` tool (structured output +
