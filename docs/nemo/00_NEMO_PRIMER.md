@@ -1,8 +1,8 @@
 # NeMo Agent Toolkit — Verified Primer
 
 > Researched against official docs (v1.6) AND **verified hands-on against
-> v1.8.0** installed in this repo's venv (June 2026). NAT moves fast; re-check the
-> interview machine with `nat --version`.
+> v1.8.0** installed in this repo's venv (June 2026). NAT moves fast; check your
+> installed version with `nat --version`.
 
 ## ✅ Hands-on verification log (v1.8.0, nvidia-nat[langchain])
 What I confirmed by actually running it here — and where the docs/my first draft
@@ -27,7 +27,7 @@ were wrong (version drift is real; trust the live machine):
 - **Windows gotchas:** (1) `nat workflow create` fails on a symlink step (WinError
   1314) unless Developer Mode/admin is on — but it still writes all the real files
   first. (2) Console output can hit `UnicodeEncodeError` on ✓/✗ glyphs; prefix
-  commands with `PYTHONIOENCODING=utf-8`. Neither should affect a Linux interview box.
+  commands with `PYTHONIOENCODING=utf-8`. Neither should affect Linux.
 
 ## 0. Naming (so you're not confused)
 Same product, renamed twice: **AgentIQ → AIQ → NeMo Agent Toolkit (NAT)**. Old
@@ -52,9 +52,9 @@ The unifying idea: you describe your system **declaratively in a YAML config**
 **functions**. NAT wires them together (dependency injection), runs them, and
 instruments everything automatically.
 
-> One-liner for the interview: *"NAT lets me describe an agent system as config +
-> registered functions, and gives me tracing, evals, and profiling for free because
-> every call flows through its instrumented event stream."*
+> In short: NAT describes an agent system as config + registered functions, and gives
+> you tracing, evals, and profiling for free because every call flows through its
+> instrumented event stream.
 
 ### How it differs from LangGraph (you're coming from LangGraph)
 | LangGraph | NeMo Agent Toolkit |
@@ -103,7 +103,7 @@ Sanity check the install: `nat --version`, then `nat info list-components`
 
 ## 4. THE key skill — writing a custom function (verbatim pattern)
 
-This is what you'll do most in the interview. A function = a config class +
+This is what you'll do most with NAT. A function = a config class +
 a registered async generator that **yields** a `FunctionInfo`.
 
 ```python
@@ -210,9 +210,9 @@ general:
   stream (Subject/Observer); telemetry exporters subscribe and ship them
   **asynchronously, off the hot path**. Also supports OpenTelemetry collector,
   Langfuse, Weave, Catalyst.
-- *Interview line:* "Observability isn't bolted on — every call is an
+- **Why it matters:** observability isn't bolted on. Every call is an
   IntermediateStep on an event stream, so tracing, logging, and profiling all read
-  the same source of truth."
+  the same source of truth.
 
 ---
 
@@ -247,9 +247,9 @@ ResponseGroundedness), **`trajectory`** (judges intermediate steps/tool choices
 system. A custom evaluator is itself a registered component that scores
 input/output pairs.
 
-- *Interview line:* "I don't fake the model to test it. The deterministic policy
+- **Testing approach:** don't fake the model to test it. The deterministic policy
   gets unit tests; the probabilistic agent gets a dataset + `nat eval` with an
-  LLM-judge for accuracy and a trajectory scorer for tool use."
+  LLM-judge for accuracy and a trajectory scorer for tool use.
 
 ---
 
@@ -304,7 +304,7 @@ Phoenix/OTel via NAT. (Same principle as the LangGraph version — it transfers 
 
 ---
 
-## 12. What to verify live on the interview machine (don't trust this doc blindly)
+## 12. What to verify on a new machine (don't trust this doc blindly)
 - `nat --version` → adjust for the installed version's syntax.
 - `nat info list-components` → see the real functions/evaluators/telemetry types.
 - Whether `[telemetry]` / Phoenix are installed (if not, console tracing still works).
