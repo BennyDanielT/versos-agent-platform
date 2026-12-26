@@ -11,7 +11,7 @@ It's a real, runnable system (no mocks).
   policy-as-data autonomy + layered guardrails), a custom evaluator, the offline/online eval SQL,
   and the scheduled `promotion_job` / `monitor_job`.
 - **`backend/`** — a layered FastAPI app (routers / services / core) that embeds the NAT workflow.
-- **`interview-prep/`** — the design docs, build runbook, Q&A bank, and architecture diagrams.
+- **`docs/diagrams/`** — architecture diagrams: deployment, request path, guardrails and evals.
 - **`docs/nemo/`** — a NeMo Agent Toolkit primer.
 
 ## The idea in one breath
@@ -21,7 +21,7 @@ human-owned policy table → every decision is logged → offline (`nat eval` go
 autonomy only when the evidence clears the bar → a kill switch and per-stage guardrails bound the
 blast radius.
 
-See **[interview-prep/README.md](interview-prep/README.md)** for the full walkthrough and diagrams.
+Diagrams: [deployment topology](docs/diagrams/01-deployment-topology.svg) · [request architecture](docs/diagrams/02-request-architecture.svg) · [guardrails and evals](docs/diagrams/03-guardrails-evals-trust-layer.svg)
 
 ## Run (local)
 ```bash
