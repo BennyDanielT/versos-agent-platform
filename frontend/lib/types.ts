@@ -1,9 +1,8 @@
 // Types mirror the FastAPI contract (backend/schemas.py + the triage tool's JSON).
 //
 // In a longer-lived project these would be GENERATED from the backend's /openapi.json
-// via `openapi-typescript`, so frontend and backend can never silently drift. For the
-// interview scope they're hand-written but kept faithful to the contract — say that out
-// loud: "contract-first; I'd generate these from openapi.json in a real project."
+// via `openapi-typescript`, so frontend and backend can never silently drift. For now
+// they're hand-written and kept faithful to the contract.
 
 export type AutonomyMode = "suggest" | "approved" | "auto";
 export type Severity = "low" | "medium" | "high" | "critical";
